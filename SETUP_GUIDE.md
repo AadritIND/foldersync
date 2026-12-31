@@ -18,9 +18,9 @@
 - एक Render account (free) — https://render.com
 - दोनों PCs पर FolderSync desktop app
 
-GitHub repo: **https://github.com/AadritIND/foldersync** (private)
+GitHub repo: **https://github.com/AadritIND/foldersync** (public)
 
-अगर repo private है और Render उसे नहीं दिखा रहा, तो Render में GitHub connect करते समय repo access दो, या GitHub → repo → Settings → General → Danger Zone से repo को public कर दो.
+अगर Render repo नहीं दिखा रहा, तो Render में GitHub connect करते समय repo access दो.
 
 ---
 
@@ -156,7 +156,7 @@ npm run check:sync
 | `This room is closed now` | Host ने Disconnect दबाया या app बंद कर दिया. Host दोबारा **Start room** दबाए. |
 | Check में `"db":"memory"` दिखा | Render में `DATABASE_URL` env variable नहीं लगा. जोड़ो और redeploy करो. |
 | Deploy fail हुआ, logs में `password authentication failed` / `ENOTFOUND` | Neon connection string ध्यान से copy करो (पूरी string, `?sslmode=require` के साथ). Render में env variable फिर से set करो. |
-| Render पर repo नहीं दिख रहा | repo private है — Render के GitHub connection में repo access दो, या repo public कर दो. |
+| Render पर repo नहीं दिख रहा | Render के GitHub connection में repo access दो. |
 | Neon में `relation "rooms" does not exist` | backend पहली बार successfully start नहीं हुआ. Render logs देखो, या `backend/schema.sql` Neon SQL Editor में चला दो. |
 | Room codes 24 घंटे बाद काम नहीं करते | ऐसा ही रखा गया है. `ROOM_TTL_HOURS` env variable से बदल सकते हो (जैसे `72`). |
 
