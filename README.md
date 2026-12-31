@@ -9,6 +9,16 @@ Built with **Electron**, a small **Node.js** backend, **WebSocket** rooms, **Neo
 
 Get the ready-to-run Windows app from the **[latest release](https://github.com/AadritIND/foldersync/releases/latest)** — download `FolderSync.1.0.0.exe` and run it on both PCs.
 
+## Screenshots
+
+**Setup screen** — choose a folder to share, or join a friend's room with only the room code:
+
+![FolderSync setup screen](docs/screenshots/setup.png)
+
+**Explorer view** — the shared folder with live connection status, folder tree, and activity log:
+
+![FolderSync explorer view](docs/screenshots/explorer.png)
+
 ---
 
 ## Features
