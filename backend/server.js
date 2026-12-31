@@ -58,6 +58,10 @@ function createBackend(options = {}) {
   const log = options.log || console.log;
   const ttlHours = Number(options.ttlHours || process.env.ROOM_TTL_HOURS || 24);
   const roomTtlMs = ttlHours * 3600 * 1000;
+  const cleanupMinutes = Number(
+    options.cleanupMinutes || process.env.CLEANUP_INTERVAL_MINUTES || 10
+  );
+  const cleanupIntervalMs = Math.max(1, cleanupMinutes) * 60 * 1000;
 
   return new Promise((resolve, reject) => {
     const store = createStore(databaseUrl);
@@ -229,9 +233,21 @@ function createBackend(options = {}) {
           notify();
         });
 
-        const cleanup = setInterval(() => {
-          store.deleteExpired().catch(() => {});
-        }, 10 * 60 * 1000);
+        // Delete expired rooms from the database. Runs once at startup (Render's
+        // free tier wakes the process from sleep on a request, so this clears
+        // rows that expired while the server was asleep) and then on a timer.
+        const sweepExpired = async () => {
+          try {
+            const removed = await store.deleteExpired();
+            if (removed > 0) log(`cleanup: removed ${removed} expired room(s)`);
+            return removed;
+          } catch (err) {
+            log('cleanup error:', err.message);
+            return 0;
+          }
+        };
+        sweepExpired();
+        const cleanup = setInterval(sweepExpired, cleanupIntervalMs);
         if (cleanup.unref) cleanup.unref();
 
         server.on('error', reject);
@@ -240,6 +256,7 @@ function createBackend(options = {}) {
           resolve({
             port: actualPort,
             db: store.kind,
+            sweepExpired,
             close: () =>
               new Promise((res) => {
                 clearInterval(cleanup);

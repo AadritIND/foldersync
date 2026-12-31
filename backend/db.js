@@ -65,7 +65,8 @@ function pgStore(url) {
       return map(r.rows[0]);
     },
     async deleteExpired() {
-      await pool.query('DELETE FROM rooms WHERE expires_at < now()');
+      const r = await pool.query('DELETE FROM rooms WHERE expires_at < now()');
+      return r.rowCount || 0;
     },
   };
 }
@@ -92,9 +93,14 @@ function memoryStore() {
     },
     async deleteExpired() {
       const now = Date.now();
+      let removed = 0;
       for (const [code, room] of rooms) {
-        if (new Date(room.expiresAt).getTime() < now) rooms.delete(code);
+        if (new Date(room.expiresAt).getTime() < now) {
+          rooms.delete(code);
+          removed++;
+        }
       }
+      return removed;
     },
   };
 }

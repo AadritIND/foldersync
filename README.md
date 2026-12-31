@@ -162,6 +162,7 @@ Backend environment variables:
 | `DATABASE_URL` | _(unset)_ | Neon/Postgres connection string. Unset = memory mode. |
 | `PORT` | `8080` | Port to listen on (Render sets this). |
 | `ROOM_TTL_HOURS` | `24` | Hours a room code stays valid. |
+| `CLEANUP_INTERVAL_MINUTES` | `10` | How often expired rooms are deleted from the database. |
 
 ---
 
