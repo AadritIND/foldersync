@@ -1,0 +1,35 @@
+{
+  "name": "foldersync",
+  "productName": "FolderSync",
+  "version": "1.0.0",
+  "description": "Live folder sync between two PCs with an Explorer-style desktop app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "backend": "node backend/server.js",
+    "check:sync": "node scripts/sync-check.js",
+    "dist": "electron-builder --win portable"
+  },
+  "dependencies": {
+    "chokidar": "^3.6.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.foldersync.app",
+    "productName": "FolderSync",
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "src/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable"
+    }
+  }
+}
