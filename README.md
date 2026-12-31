@@ -5,6 +5,10 @@ A Windows desktop app with an Explorer-style UI. One person shares a folder; the
 
 Built with **Electron**, a small **Node.js** backend, **WebSocket** rooms, **Neon Postgres** for room codes, and **Render** for hosting.
 
+## Download
+
+Get the ready-to-run Windows app from the **[latest release](https://github.com/AadritIND/foldersync/releases/latest)** — download `FolderSync.1.0.0.exe` and run it on both PCs.
+
 ---
 
 ## Features
