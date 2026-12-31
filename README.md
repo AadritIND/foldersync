@@ -116,7 +116,7 @@ If it shows `"db":"memory"`, the `DATABASE_URL` variable is missing on Render.
 
 Then enter `https://<your-render-url>` in **Backend server URL** on both PCs.
 
-> Render's free tier sleeps after about 15 minutes of inactivity. The first request can take 30–60 seconds; the app shows a retry message when it times out.
+> Render's free tier sleeps after about 15 minutes of inactivity. The first request can take 30–60 seconds; the app shows a retry message when it times out. While the FolderSync app is open, it pings `/health` every 10 minutes, so the server stays awake. This needs at least one PC with the app open.
 
 Step-by-step instructions (in Hinglish) are in **[SETUP_GUIDE.md](SETUP_GUIDE.md)**.
 
@@ -203,6 +203,7 @@ Backend environment variables:
 - Symlinks are skipped. Hidden files and dotfiles are synced like normal files.
 - Only two people per room: one host and one guest.
 - Never share the host token; only the room code is meant to be shared.
+- While the app is open, it pings the backend `/health` endpoint every 10 minutes (and once right after the backend URL is saved), so the free Render server does not go to sleep.
 
 ---
 

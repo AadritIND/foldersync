@@ -92,6 +92,41 @@ async function fetchJson(url, opts = {}, timeoutMs = 70000) {
   }
 }
 
+// ---------- keep-alive ----------
+// Render's free tier sleeps after about 15 minutes without traffic.
+// While the app is open, ping /health every 10 minutes so the server stays awake
+// and starting a room does not hit a cold start.
+
+const KEEPALIVE_INTERVAL_MS = 10 * 60 * 1000;
+let keepAliveTimer = null;
+let keepAliveBusy = false;
+
+async function keepAlivePing() {
+  if (keepAliveBusy) return;
+  const base = normalizeBackendUrl(state.backendUrl);
+  if (!base) return;
+  keepAliveBusy = true;
+  try {
+    // A sleeping server can take up to a minute to wake, so allow a long timeout.
+    await fetchJson(`${base}/health`, { method: 'GET' }, 65000);
+  } catch {
+    // Offline or backend down: try again on the next tick.
+  } finally {
+    keepAliveBusy = false;
+  }
+}
+
+function startKeepAlive() {
+  if (keepAliveTimer) return;
+  keepAlivePing();
+  keepAliveTimer = setInterval(keepAlivePing, KEEPALIVE_INTERVAL_MS);
+}
+
+function stopKeepAlive() {
+  if (keepAliveTimer) clearInterval(keepAliveTimer);
+  keepAliveTimer = null;
+}
+
 // ---------- connection ----------
 
 async function stopConnection() {
@@ -185,6 +220,7 @@ ipcMain.handle('settings:setBackend', (e, url) => {
   saveSettings();
   addLog(`Backend server set to ${norm}`, 'info');
   pushState();
+  keepAlivePing(); // wake the new server right away
   return { ok: true, state: snapshot() };
 });
 
@@ -412,9 +448,11 @@ app.whenReady().then(() => {
   state.saveLocation = app.getPath('desktop');
   loadSettings();
   createWindow();
+  startKeepAlive();
 });
 
 app.on('window-all-closed', async () => {
+  stopKeepAlive();
   if (state.role === 'host' && state.room && state.hostToken && state.backendUrl) {
     try {
       await fetchJson(
@@ -426,4 +464,8 @@ app.on('window-all-closed', async () => {
   }
   engine.disconnect();
   app.quit();
+});
+
+app.on('before-quit', () => {
+  stopKeepAlive();
 });
