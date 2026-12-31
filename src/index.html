@@ -54,14 +54,14 @@
         <div id="setupError" class="error hidden"></div>
 
         <div class="backend-row">
-          <label class="lbl" for="backendUrl">Backend server URL <span class="lbl-note">(your Render URL; same on both PCs)</span></label>
+          <label class="lbl" for="backendUrl">Backend server URL <span class="lbl-note">(already set to the FolderSync server; keep it the same on both PCs)</span></label>
           <div class="save-row">
-            <input id="backendUrl" class="input" placeholder="https://your-backend.onrender.com" spellcheck="false" autocomplete="off">
+            <input id="backendUrl" class="input" placeholder="https://foldersync-backend.onrender.com" spellcheck="false" autocomplete="off">
             <button id="backendSaveBtn" class="btn small">Save</button>
           </div>
         </div>
 
-        <p class="foot">The backend keeps room codes in a Neon Postgres database and connects the two PCs by code. Set it up once with the steps in SETUP_GUIDE.md.</p>
+        <p class="foot">Room codes are stored in a Neon Postgres database at https://foldersync-backend.onrender.com. Keep this URL as it is. Change it only if you deployed your own backend (see SETUP_GUIDE.md).</p>
       </div>
     </div>
 

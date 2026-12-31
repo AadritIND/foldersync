@@ -5,7 +5,7 @@ const os = require('os');
 const fs = require('fs');
 const { SyncEngine } = require('./lib/sync');
 
-const DEFAULT_BACKEND = 'http://localhost:8080';
+const DEFAULT_BACKEND = 'https://foldersync-backend.onrender.com';
 
 let win = null;
 let engine = null;

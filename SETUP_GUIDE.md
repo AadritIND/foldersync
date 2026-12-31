@@ -9,6 +9,13 @@
 
 एक बार ये हो गया, तो दोस्त को सिर्फ **room code** डालना है। कोई address, Wi-Fi या relay server नहीं चाहिए — बस दोनों PCs पर internet.
 
+## जल्दी शुरू करना (सबसे छोटा रास्ता)
+
+- **App download:** https://github.com/AadritIND/foldersync/releases/latest → `FolderSync.1.1.0.exe` (portable; दोनों PCs पर चलाओ)
+- **Backend URL:** `https://foldersync-backend.onrender.com` (app में पहले से भरा है; दोनों PCs पर same रखो)
+
+नीचे के Section 1 (Neon) और Section 2 (Render deploy) सिर्फ तब चाहिए जब तुम अपना खुद का backend deploy करना चाहो. अपना backend पहले से deploy है, तो सीधे Section 3 पर जाओ.
+
 ---
 
 ## 0. क्या-क्या चाहिए
@@ -101,12 +108,12 @@ https://foldersync-backend-xxxx.onrender.com
 
 दोनों PCs पर:
 
-1. App खोलो (नया exe चाहिए तो repo folder में `npm install` फिर `npm run dist` → `dist/FolderSync 1.0.0.exe`).
-2. Setup screen पर नीचे **Backend server URL** field में अपना Render URL डालो, जैसे:
+1. App खोलो. Latest exe: https://github.com/AadritIND/foldersync/releases/latest (file `FolderSync.1.1.0.exe`). खुद build करना हो तो repo folder में `npm install` फिर `npm run dist` → `dist/FolderSync 1.1.0.exe`.
+2. Setup screen पर नीचे **Backend server URL** field में पहले से यह URL भरा होता है:
    ```
-   https://foldersync-backend-xxxx.onrender.com
+   https://foldersync-backend.onrender.com
    ```
-   और **Save** दबाओ. (यह URL app याद रखता है.)
+   इसे ऐसा ही रहने दो. अगर तुमने अपना backend deploy किया है (Section 2), तो उसका URL डालकर **Save** दबाओ. (App URL याद रखता है.)
 3. दोनों PCs पर **वही URL** होना चाहिए.
 
 ---
@@ -136,7 +143,7 @@ npm install
 npm start
 ```
 
-App में Backend URL `http://localhost:8080` रहने दो. `npm start` दो बार चलाकर दो windows खोलो: पहली में folder चुनकर **Start room**, दूसरी में code डालकर **Join room**.
+App में **Backend server URL** बदलकर `http://localhost:8080` डालो और **Save** दबाओ (app default में hosted URL भरता है). `npm start` दो बार चलाकर दो windows खोलो: पहली में folder चुनकर **Start room**, दूसरी में code डालकर **Join room**.
 
 Engine + backend का अपने आप चलने वाला check:
 
@@ -150,7 +157,7 @@ npm run check:sync
 
 | Problem | क्या करना है |
 |---|---|
-| `Could not reach the backend server` | Render URL गलत है या internet बंद है. App में Backend URL check करो. Browser में URL खोलकर देखो. |
+| `Could not reach the backend server` | Backend URL गलत है या internet बंद है. App में Backend URL `https://foldersync-backend.onrender.com` रखो और Browser में वह URL खोलकर देखो. |
 | `Backend server did not answer in time` | Render free server 15 मिनट inactivity के बाद सो जाता है. पहला request 30–60 सेकंड ले सकता है. थोड़ा wait करके **दोबारा try** करो. |
 | `Room code "XXXXXX" was not found` | Code गलत है, या room expire/close हो गया. Host से नया code लो. दोनों apps में एक ही Backend URL हो. |
 | `This room is closed now` | Host ने Disconnect दबाया या app बंद कर दिया. Host दोबारा **Start room** दबाए. |

@@ -7,7 +7,13 @@ Built with **Electron**, a small **Node.js** backend, **WebSocket** rooms, **Neo
 
 ## Download
 
-Get the ready-to-run Windows app from the **[latest release](https://github.com/AadritIND/foldersync/releases/latest)** — download `FolderSync.1.0.0.exe` and run it on both PCs.
+Get the ready-to-run Windows app from the **[latest release](https://github.com/AadritIND/foldersync/releases/latest)**.
+
+- **Download link:** [github.com/AadritIND/foldersync/releases/latest](https://github.com/AadritIND/foldersync/releases/latest)
+- **File:** `FolderSync.1.1.0.exe` (portable, no installer needed)
+- **Backend URL:** `https://foldersync-backend.onrender.com` — this is already filled in on the app's setup screen. Keep it the same on both PCs.
+
+You only need to change the backend URL if you deploy your own backend. The steps are in [SETUP_GUIDE.md](SETUP_GUIDE.md).
 
 ## Screenshots
 
@@ -103,7 +109,7 @@ npm start
 
 In the app:
 
-1. Leave **Backend server URL** as `http://localhost:8080` and click **Save**.
+1. Set **Backend server URL** to `http://localhost:8080` and click **Save** (the app fills in the hosted backend URL by default).
 2. **Host:** choose a folder, click **Start room**, note the code.
 3. **Guest:** run `npm start` again for a second window, enter the code, click **Join room**.
 
@@ -128,7 +134,7 @@ The repo includes everything needed:
 
 If it shows `"db":"memory"`, the `DATABASE_URL` variable is missing on Render.
 
-Then enter `https://<your-render-url>` in **Backend server URL** on both PCs.
+The app already uses the hosted backend at `https://foldersync-backend.onrender.com`. If you deploy your own, enter `https://<your-render-url>` in **Backend server URL** on both PCs.
 
 > Render's free tier sleeps after about 15 minutes of inactivity. The first request can take 30–60 seconds; the app shows a retry message when it times out. While the FolderSync app is open, it pings `/health` every 10 minutes, so the server stays awake. This needs at least one PC with the app open.
 
@@ -139,7 +145,7 @@ Step-by-step instructions (in Hinglish) are in **[SETUP_GUIDE.md](SETUP_GUIDE.md
 ## Build the Windows app
 
 ```bash
-npm run dist      # -> dist/FolderSync 1.0.0.exe (portable)
+npm run dist      # -> dist/FolderSync 1.1.0.exe (portable)
 ```
 
 The portable exe needs no installer. Copy it to the other PC and run it.
